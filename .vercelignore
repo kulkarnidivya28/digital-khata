@@ -1,0 +1,6 @@
+test_app.py
+Dockerfile
+.dockerignore
+*.db
+secret.key
+.env
