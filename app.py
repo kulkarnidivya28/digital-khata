@@ -58,23 +58,14 @@ def today():
 
 def _secret():
     k = os.environ.get("SECRET_KEY")
-    if k:
-        return k
-    if ON_VERCEL:
-        raise RuntimeError("SECRET_KEY environment variable is required on Vercel (any long random string).")
-    p = os.path.join(os.path.dirname(DB_PATH), "secret.key")
-    try:
-        if not os.path.exists(p):
-            with open(p, "w") as f:
-                f.write(secrets.token_hex(32))
-            try:
-                os.chmod(p, 0o600)
-            except OSError:
-                pass
-        with open(p) as f:
-            return f.read().strip()
-    except OSError:  # read-only disk: fall back to a per-process key (sessions reset on restart)
-        return secrets.token_hex(32)
+
+    if not k:
+        raise RuntimeError(
+            "SECRET_KEY environment variable is required on Vercel. "
+            "Please add a long random string in Vercel Settings."
+        )
+
+    return k
 
 
 app = Flask(__name__, template_folder=BASE, static_folder=None)
